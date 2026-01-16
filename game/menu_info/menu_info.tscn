@@ -1,0 +1,84 @@
+[gd_scene load_steps=2 format=3 uid="uid://boi4x4g1u6sdx"]
+
+[ext_resource type="Script" uid="uid://btwrxfqelhf5x" path="res://menu_info/menu_info.gd" id="1_5l5sl"]
+
+[node name="MenuInfo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_5l5sl")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.5
+offset_top = -56.0
+offset_right = 69.5
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "THÔNG TIN CỦA BẠN "
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Tên bạn:"
+
+[node name="LineEdit" type="LineEdit" parent="CenterContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+placeholder_text = "Nhập tên của bạn"
+expand_to_text_length = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Trường: "
+
+[node name="OptionButton" type="OptionButton" parent="CenterContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "HUST"
+popup/item_0/id = 0
+popup/item_1/text = "HUCE"
+popup/item_1/id = 1
+popup/item_2/text = "NEU"
+popup/item_2/id = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "Ngành:  "
+
+[node name="OptionButton" type="OptionButton" parent="CenterContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+item_count = 1
+popup/item_0/text = "CNTT"
+popup/item_0/id = 0
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "XÁC NHẬN"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_confirm_button_pressed"]

@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://c088sbjynbttb"]
+
+[ext_resource type="Script" uid="uid://c686v0v57d2a2" path="res://class/study_scene.gd" id="1_xqjh5"]
+[ext_resource type="Texture2D" uid="uid://b23g2fej0gdr3" path="res://class/5b728299-9190-434b-ac52-2aedb4d2eb6a.png" id="2_h0qi4"]
+
+[node name="StudyScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xqjh5")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_h0qi4")
+expand_mode = 1
+
+[node name="FlashLog" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 193.0
+offset_right = 713.0
+offset_bottom = 285.0
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.8
+autostart = true
+
+[node name="Button" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 412.0
+offset_top = -78.0
+offset_right = 573.5
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "TAN HỌC"

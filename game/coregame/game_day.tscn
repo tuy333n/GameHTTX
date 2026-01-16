@@ -1,0 +1,64 @@
+[gd_scene load_steps=3 format=3 uid="uid://but2la0bdfs3n"]
+
+[ext_resource type="Script" uid="uid://ikqiwp7lrea6" path="res://coregame/game_day.gd" id="1_bai50"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bai50"]
+bg_color = Color(0.18896252, 0.5399011, 0.33840257, 1)
+
+[node name="GameDay" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_bai50")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="EnergyBar" type="ProgressBar" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_bai50")
+max_value = 5.0
+indeterminate = true
+editor_preview_indeterminate = false
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Đi học"
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Đi làm"
+
+[node name="Button3" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Đi chơi"
+
+[node name="Button4" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Đi ăn"
+
+[node name="Button6" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Sang ngày"
+
+[node name="Button7" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Về Menu"
+
+[node name="Label2" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Log"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button" to="." method="_on_study_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button2" to="." method="_on_work_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button3" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button4" to="." method="_on_eat_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button6" to="." method="_on_next_day_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button7" to="." method="_on_quit_button_pressed"]
